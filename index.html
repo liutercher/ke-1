@@ -59,14 +59,30 @@
       </div>
     </div>
   </section>
+
+  <section class="course-panel">
+    <div class="course-head"><div class="title">配套教学设计（在线浏览）</div></div>
+    <div class="course-body">
+      <div class="course-box" id="designBox">
+        <iframe id="designFrame" data-src="https://s.caixuan.cc/LARnFPkn" frameborder="no" scrolling="no" allowfullscreen="true" sandbox="allow-top-navigation allow-same-origin allow-forms allow-scripts"></iframe>
+        <div class="course-cover" id="designCover">
+          <div class="play">点击查看教学设计</div>
+          <a class="open" href="https://s.caixuan.cc/LARnFPkn" target="_blank" rel="noopener">新窗口打开教学设计</a>
+        </div>
+      </div>
+    </div>
+  </section>
 </div>
 <script>
 (function(){
-  var cover=document.getElementById('courseCover');
-  var frame=document.getElementById('courseFrame');
-  cover.addEventListener('click',function(){
-    if(!frame.src){ frame.src=frame.getAttribute('data-src'); }
-    cover.style.display='none';
+  var covers=document.querySelectorAll('.course-cover');
+  covers.forEach(function(cover){
+    var box=cover.parentElement;
+    var frame=box.querySelector('iframe');
+    cover.addEventListener('click',function(){
+      if(frame && !frame.src){ frame.src=frame.getAttribute('data-src'); }
+      cover.style.display='none';
+    });
   });
 })();
 </script>
